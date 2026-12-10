@@ -1,0 +1,7 @@
+baseURL = 'https://millzo.com/'
+locale = 'en-us'
+title = 'Millzo, Inc.'
+disableKinds = ['taxonomy', 'term']
+[params]
+  [params.links]
+  linkedin = 'https://www.linkedin.com/in/zachary-miller-66301527/'

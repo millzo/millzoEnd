@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ .Title }}</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            max-width: 720px;
+            margin: 2.5rem auto;
+            padding: 0 1rem;
+            line-height: 1.7;
+            color: #A98365;
+            background: #121212;
+        }
+        h2 {
+            color: #392C23;
+        }
+        h2:hover {
+            color: #A98365;
+            transition: color 0.4s;
+        }
+        .btn-linkedin {
+            display: flex;
+            justify-content: flex-end;
+            height: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        #contact {
+            display: flex;
+            justify-content: flex-end;
+        }
+        details {
+            flex-basis: 40%;
+            max-width: 40%;
+        }
+        details:open summary {
+            text-align: left;
+        }
+        summary {
+            color: #5CA94D;
+            text-align: right;
+        }
+        .contact-button {
+            background: #666;
+            color: white;
+            width: 100%;
+            border-radius: 4px;
+        }
+        .contact-form {
+            color: #777777;
+        }
+        input, textarea {
+            background:#121212;
+            color: #777777;
+            border-style: solid;
+            border-width: thin;
+            border-color: #908060;
+            min-width: 100%;
+            max-width: 100%;
+        }
+        footer {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #857555;
+        }
+        p label {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        {{ block "main" . }}
+        {{ end }}
+    </main>
+    <div class="buttons">
+        <a href="{{ .Site.Params.links.linkedin }}" class="btn-linkedin" target="_blank">
+            <img class="btn-linkedin" src="/images/LI-In-Bug.png" alt="linkedin" />
+        </a>
+        {{ if .IsHome }}
+        <div id="contact">
+            {{ partial "contactForm.html" }}
+        </div>
+        {{ end }}
+    </div>
+    <footer>
+        {{ .Site.Title }} is winding down. This page is being maintained for communication purposes. {{ now.Year }}
+    </footer>
+</body>
+</html>
