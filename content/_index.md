@@ -1,6 +1,6 @@
 +++
 date = '2026-04-26T23:24:42-04:00'
-draft = true
+draft = false
 title = 'Millzo, Inc. — FADE OUT.'
 +++
 
